@@ -1,103 +1,109 @@
-
 import streamlit as st
 
 st.set_page_config(
-    page_title="Demografi Indonesia",
-    page_icon="🇮🇩",
+    page_title="Bitcoin Analytics",
+    page_icon="₿",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 # ==============================
-# CUSTOM CSS
+# CUSTOM CSS (BLACK & GOLD THEME)
 # ==============================
 
 st.markdown("""
 <style>
-
-/* BACKGROUND */
 .stApp {
-    background-color: #F4F5F0;
-    color: #263746;
+    background-color: #0B0E11;
+    color: #EAECEF;
 }
 
-/* HILANGKAN HEADER DEFAULT */
 header[data-testid="stHeader"] {
     background-color: transparent;
 }
 
-/* SIDEBAR */
 [data-testid="stSidebar"] {
-    background-color: #263746;
+    background-color: #12161C;
+    border-right: 1px solid #2B3139;
 }
 
 [data-testid="stSidebar"] * {
-    color: #F4F5F0;
+    color: #EAECEF;
 }
 
-/* JUDUL SIDEBAR */
 .sidebar-title {
     font-size: 21px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 1px;
     margin-bottom: 4px;
+    color: #F7B928;
 }
 
 .sidebar-subtitle {
     font-size: 12px;
-    color: #B9C9C0;
-    margin-bottom: 30px;
+    color: #848E9C;
+    margin-bottom: 25px;
 }
 
-/* MENU */
 .menu-item {
     padding: 11px 14px;
     margin-bottom: 8px;
     border-radius: 8px;
-    color: #E5EBE7;
+    color: #B7BDC6;
     font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.menu-item:hover {
+    background-color: #1E2329;
+    color: #F7B928;
 }
 
 .menu-active {
-    background-color: #829A8B;
-    color: white;
-    font-weight: 600;
+    background: linear-gradient(90deg, #F7931A 0%, #D4AF37 100%);
+    color: #0B0E11 !important;
+    font-weight: 700;
 }
 
-/* HERO SECTION */
 .hero {
-    background-color: #FFFFFF;
+    background: linear-gradient(135deg, #161A1E 0%, #1E2329 100%);
     padding: 38px 40px;
     border-radius: 16px;
-    border-left: 5px solid #829A8B;
+    border: 1px solid #2B3139;
+    border-left: 5px solid #F7B928;
     margin-bottom: 25px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
 .hero-label {
-    color: #829A8B;
+    color: #F7B928;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
     margin-bottom: 12px;
 }
 
 .hero-title {
-    color: #263746;
-    font-size: 34px;
-    font-weight: 700;
+    color: #FFFFFF;
+    font-size: 36px;
+    font-weight: 800;
     line-height: 1.3;
     margin-bottom: 12px;
 }
 
-.hero-desc {
-    color: #64736D;
-    font-size: 15px;
-    line-height: 1.7;
+.gold-text {
+    color: #F7B928;
 }
 
-/* SECTION TITLE */
+.hero-desc {
+    color: #B7BDC6;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 750px;
+}
+
 .section-title {
-    color: #263746;
+    color: #FFFFFF;
     font-size: 21px;
     font-weight: 700;
     margin-top: 25px;
@@ -105,52 +111,55 @@ header[data-testid="stHeader"] {
 }
 
 .section-desc {
-    color: #829087;
+    color: #848E9C;
     font-size: 13px;
     margin-bottom: 18px;
 }
 
-/* INFORMATION CARDS */
 .info-card {
-    background-color: #FFFFFF;
-    padding: 22px;
+    background-color: #161A1E;
+    padding: 24px;
     border-radius: 13px;
-    border: 1px solid #E4E9E4;
-    min-height: 155px;
-    transition: 0.2s ease;
+    border: 1px solid #2B3139;
+    min-height: 160px;
+    transition: 0.25s ease;
 }
 
 .info-card:hover {
-    border-color: #829A8B;
-    transform: translateY(-3px);
+    border-color: #F7B928;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(247, 185, 40, 0.12);
 }
 
 .card-icon {
-    font-size: 25px;
+    font-size: 26px;
     margin-bottom: 12px;
 }
 
 .card-title {
-    color: #263746;
+    color: #F7B928;
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 8px;
 }
 
 .card-desc {
-    color: #718078;
+    color: #B7BDC6;
     font-size: 13px;
     line-height: 1.6;
 }
 
-/* FOOTER */
-.footer {
-    text-align: center;
-    color: #829087;
-    font-size: 12px;
-    padding: 25px 0 10px 0;
+hr {
+    border-color: #2B3139;
 }
 
+.footer {
+    text-align: center;
+    color: #848E9C;
+    font-size: 12px;
+    padding: 25px 0 10px 0;
+    letter-spacing: 0.5px;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -160,39 +169,23 @@ header[data-testid="stHeader"] {
 # ==============================
 
 with st.sidebar:
-
     st.markdown("""
-    <div class="sidebar-title">
-        🇮🇩 DEMOGRAFI INDONESIA
-    </div>
-    <div class="sidebar-subtitle">
-        Population Data Analytics
-    </div>
-    """, unsafe_allow_html=True)
+<div class="sidebar-title">₿ BITCOIN ANALYTICS</div>
+<div class="sidebar-subtitle">Crypto Market & On-Chain Data</div>
+""", unsafe_allow_html=True)
 
     st.markdown("---")
 
     st.markdown("""
-    <div class="menu-item menu-active">
-        🏠 &nbsp; Halaman Utama
-    </div>
-    <div class="menu-item">
-        👥 &nbsp; Data Kependudukan
-    </div>
-    <div class="menu-item">
-        🗺️ &nbsp; Persebaran Penduduk
-    </div>
-    <div class="menu-item">
-        📊 &nbsp; Struktur Penduduk
-    </div>
-    <div class="menu-item">
-        📈 &nbsp; Analisis Demografi
-    </div>
-    """, unsafe_allow_html=True)
+<div class="menu-item menu-active">🏠 &nbsp; Halaman Utama</div>
+<div class="menu-item">💰 &nbsp; Harga & Market Cap</div>
+<div class="menu-item">⛓️ &nbsp; Data On-Chain</div>
+<div class="menu-item">⛏️ &nbsp; Mining & Halving</div>
+<div class="menu-item">📈 &nbsp; Analisis Teknikal</div>
+""", unsafe_allow_html=True)
 
     st.markdown("---")
-
-    st.caption("Population Data Analytics & Visualization")
+    st.caption("Bitcoin Data Analytics & Visualization")
 
 
 # ==============================
@@ -201,22 +194,9 @@ with st.sidebar:
 
 st.markdown("""
 <div class="hero">
-
-    <div class="hero-label">
-        DATA DAN INFORMASI
-    </div>
-
-    <div class="hero-title">
-        Mengenal Indonesia<br>
-        Melalui Data
-    </div>
-
-    <div class="hero-desc">
-        Visualisasi dan analisis data kependudukan Indonesia
-        untuk memahami dinamika, persebaran, dan struktur
-        penduduk secara lebih informatif.
-    </div>
-
+<div class="hero-label">MARKET & BLOCKCHAIN DATA</div>
+<div class="hero-title">Memahami <span class="gold-text">Bitcoin</span><br>Melalui Data</div>
+<div class="hero-desc">Visualisasi dan analisis data pasar Bitcoin secara menyeluruh untuk memantau pergerakan harga, aktivitas on-chain, dinamika mining, dan tren historis secara lebih informatif.</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -226,13 +206,8 @@ st.markdown("""
 # ==============================
 
 st.markdown("""
-<div class="section-title">
-    Indonesia dalam Angka
-</div>
-
-<div class="section-desc">
-    Jelajahi berbagai informasi mengenai kondisi kependudukan Indonesia.
-</div>
+<div class="section-title">Bitcoin dalam Angka</div>
+<div class="section-desc">Jelajahi berbagai metrik dan informasi utama mengenai ekosistem Bitcoin.</div>
 """, unsafe_allow_html=True)
 
 
@@ -244,39 +219,30 @@ col1, col2, col3 = st.columns(3)
 
 with col1:
     st.markdown("""
-    <div class="info-card">
-        <div class="card-icon">👥</div>
-        <div class="card-title">Data Kependudukan</div>
-        <div class="card-desc">
-            Informasi mengenai jumlah dan perkembangan
-            penduduk Indonesia dari waktu ke waktu.
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+<div class="info-card">
+<div class="card-icon">💰</div>
+<div class="card-title">Harga & Market Cap</div>
+<div class="card-desc">Informasi mengenai pergerakan harga Bitcoin, volume perdagangan, serta kapitalisasi pasar dari waktu ke waktu.</div>
+</div>
+""", unsafe_allow_html=True)
 
 with col2:
     st.markdown("""
-    <div class="info-card">
-        <div class="card-icon">🗺️</div>
-        <div class="card-title">Persebaran Penduduk</div>
-        <div class="card-desc">
-            Gambaran distribusi penduduk berdasarkan
-            wilayah dan provinsi di Indonesia.
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+<div class="info-card">
+<div class="card-icon">⛓️</div>
+<div class="card-title">Data On-Chain</div>
+<div class="card-desc">Gambaran aktivitas jaringan blockchain, jumlah transaksi harian, dan pergerakan dompet aktif secara global.</div>
+</div>
+""", unsafe_allow_html=True)
 
 with col3:
     st.markdown("""
-    <div class="info-card">
-        <div class="card-icon">📊</div>
-        <div class="card-title">Struktur Penduduk</div>
-        <div class="card-desc">
-            Informasi komposisi penduduk berdasarkan
-            usia, jenis kelamin, dan karakteristik lainnya.
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+<div class="info-card">
+<div class="card-icon">⛏️</div>
+<div class="card-title">Mining & Halving</div>
+<div class="card-desc">Informasi seputar hash rate jaringan, tingkat kesulitan mining, serta siklus pasokan dan jadwal halving Bitcoin.</div>
+</div>
+""", unsafe_allow_html=True)
 
 
 # ==============================
@@ -287,21 +253,9 @@ st.markdown("<br>", unsafe_allow_html=True)
 
 st.markdown("""
 <div class="hero" style="padding: 25px 30px;">
-
-    <div class="hero-label">
-        TENTANG DASHBOARD
-    </div>
-
-    <div class="card-title">
-        Memahami Dinamika Kependudukan Indonesia
-    </div>
-
-    <div class="card-desc">
-        Dashboard ini menyajikan informasi kependudukan
-        melalui visualisasi data yang sederhana, sistematis,
-        dan mudah dipahami.
-    </div>
-
+<div class="hero-label">TENTANG DASHBOARD</div>
+<div class="card-title" style="font-size: 18px;">Menganalisis Dinamika Aset Digital Terbesar</div>
+<div class="card-desc">Dashboard ini menyajikan informasi ekosistem Bitcoin melalui visualisasi data yang modern, terstruktur, dan mudah dipahami.</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -312,7 +266,7 @@ st.markdown("""
 
 st.markdown("""
 <div class="footer">
-    DEMOGRAFI INDONESIA<br>
-    Population Data Analytics & Visualization
+<span style="color: #F7B928; font-weight: 700;">₿ BITCOIN ANALYTICS</span><br>
+Crypto Market & On-Chain Data Visualization
 </div>
 """, unsafe_allow_html=True)
